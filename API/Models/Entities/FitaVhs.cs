@@ -1,3 +1,5 @@
+using ZHPromptVideo.Api.Models.Enums;
+
 namespace ZHPromptVideo.Api.Models.Entities;
 
 public sealed class FitaVhs
@@ -7,10 +9,9 @@ public sealed class FitaVhs
     public required string Conteudo { get; set; }
     public string? Marca { get; set; }
     public int? DuracaoMinutos { get; set; }
-    public string? ModoGravacao { get; set; }
+    public ModoGravacao? ModoGravacao { get; set; }
     public string? RazaoDigitalizacao { get; set; }
     public string? UrlYoutube { get; set; }
     public string? UrlCapa { get; set; }
     public DateTimeOffset DataCadastro { get; set; }
 }
-

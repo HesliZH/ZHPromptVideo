@@ -1,7 +1,11 @@
 using System.Text;
+using System.Text.Json.Serialization;
+using Dapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using ZHPromptVideo.Api.DAL;
+using ZHPromptVideo.Api.DAL.TypeHandlers;
+using ZHPromptVideo.Api.Models.Enums;
 using ZHPromptVideo.Api.Models.Token;
 using ZHPromptVideo.Api.Services;
 
@@ -9,9 +13,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
+    });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+SqlMapper.AddTypeHandler(typeof(ModoGravacao), new ModoGravacaoTypeHandler());
+SqlMapper.AddTypeHandler(typeof(ModoGravacao?), new ModoGravacaoTypeHandler());
 
 builder.Services.AddSingleton<IDbConnectionFactory, NpgsqlConnectionFactory>();
 builder.Services.AddScoped<IUsuariosDal, UsuariosDal>();

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ZHPromptVideo.Api.Models.Enums;
 
 namespace ZHPromptVideo.Api.Models.DTOs.PostPut;
 
@@ -17,8 +18,8 @@ public sealed class FitaVhsUpsertRequest
     [Range(1, 10000)]
     public int? DuracaoMinutos { get; set; }
 
-    [StringLength(10)]
-    public string? ModoGravacao { get; set; }
+    [EnumDataType(typeof(ModoGravacao))]
+    public ModoGravacao? ModoGravacao { get; set; }
 
     public string? RazaoDigitalizacao { get; set; }
 
@@ -28,4 +29,3 @@ public sealed class FitaVhsUpsertRequest
     [StringLength(255)]
     public string? UrlCapa { get; set; }
 }
-
