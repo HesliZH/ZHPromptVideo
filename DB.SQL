@@ -11,13 +11,13 @@ CREATE TABLE IF NOT EXISTS usuarios (
 -- 2. Tabela de Fitas VHS
 CREATE TABLE IF NOT EXISTS fitas_vhs (
     id SERIAL PRIMARY KEY,
-    -- Identificação Local
+    -- Identificação Local  
     codigo_local VARCHAR(20) NOT NULL UNIQUE, -- Ex: "LOC-8821"   
     -- Dados da Mídia
     conteudo TEXT NOT NULL,
     marca VARCHAR(50),                       -- Ex: Maxell, GoldStar
     duracao_minutos INTEGER,                 -- Ex: 120
-    modo_gravacao VARCHAR(10),               -- SP, LP, EP, SLP
+    modo_gravacao integer,               -- SP, LP, EP, SLP
     -- Digitalização e Web
     razao_digitalizacao TEXT,                -- Resumo da digitalização
     url_youtube VARCHAR(255),                -- Link do vídeo

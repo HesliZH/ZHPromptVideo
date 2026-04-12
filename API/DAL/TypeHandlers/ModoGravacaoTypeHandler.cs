@@ -12,12 +12,14 @@ public sealed class ModoGravacaoTypeHandler : SqlMapper.ITypeHandler
         if (value is null || value is DBNull)
         {
             parameter.Value = DBNull.Value;
+            parameter.DbType = DbType.Int32;
             return;
         }
 
         if (value is ModoGravacao modo)
         {
-            parameter.Value = modo.ToString();
+            parameter.Value = (int)modo;
+            parameter.DbType = DbType.Int32;
             return;
         }
 
@@ -31,6 +33,19 @@ public sealed class ModoGravacaoTypeHandler : SqlMapper.ITypeHandler
             return destinationType == typeof(ModoGravacao) ? default(ModoGravacao) : null;
         }
 
+        try
+        {
+            var intValue = Convert.ToInt32(value, CultureInfo.InvariantCulture);
+            if (Enum.IsDefined(typeof(ModoGravacao), intValue))
+            {
+                return (ModoGravacao)intValue;
+            }
+        }
+        catch
+        {
+            // Ignora o erro e tenta converter via string como fallback
+        }
+
         var asString = value as string ?? Convert.ToString(value, CultureInfo.InvariantCulture);
         if (string.IsNullOrWhiteSpace(asString))
         {
@@ -42,6 +57,6 @@ public sealed class ModoGravacaoTypeHandler : SqlMapper.ITypeHandler
             return parsed;
         }
 
-        throw new DataException($"ModoGravacao inválido: '{asString}'.");
+        throw new DataException($"ModoGravacao inválido: '{value}'.");
     }
 }

@@ -32,11 +32,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "{{base_url}}/api/auth/register",
-              "host": ["{{base_url}}"],
-              "path": ["api", "auth", "register"]
-            }
+            "url": "{{base_url}}/api/auth/register"
           }
         },
         {
@@ -67,11 +63,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "{{base_url}}/api/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["api", "auth", "login"]
-            }
+            "url": "{{base_url}}/api/auth/login"
           }
         }
       ]
@@ -84,11 +76,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/usuarios/me",
-              "host": ["{{base_url}}"],
-              "path": ["api", "usuarios", "me"]
-            },
+            "url": "{{base_url}}/api/usuarios/me",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -111,25 +99,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs?limit=50&offset=0&search=",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs"],
-              "query": [
-                {
-                  "key": "limit",
-                  "value": "50"
-                },
-                {
-                  "key": "offset",
-                  "value": "0"
-                },
-                {
-                  "key": "search",
-                  "value": ""
-                }
-              ]
-            },
+            "url": "{{base_url}}/api/fitas-vhs?limit=50&offset=0&search=",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -147,11 +117,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs/1",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs", "1"]
-            },
+            "url": "{{base_url}}/api/fitas-vhs/1",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -169,11 +135,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs/by-codigo/V-001",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs", "by-codigo", "V-001"]
-            },
+            "url": "{{base_url}}/api/fitas-vhs/by-codigo/V-001",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -200,11 +162,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs"]
-            },
+            "url": "{{base_url}}/api/fitas-vhs",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -231,11 +189,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs/1",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs", "1"]
-            },
+            "url": "{{base_url}}/api/fitas-vhs/1",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -253,11 +207,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/fitas-vhs/1",
-              "host": ["{{base_url}}"],
-              "path": ["api", "fitas-vhs", "1"]
-            },
+            "url": "{{base_url}}/api/fitas-vhs/1",
             "auth": {
               "type": "bearer",
               "bearer": [
